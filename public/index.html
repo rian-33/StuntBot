@@ -1,166 +1,489 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c746e">
-  <title>Masuk | StuntBot</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/index.css">
-</head>
-<body>
-<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
-  <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" fill="currentColor"/></symbol>
-  <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.7-3.5 3-5.3 7-5.3s6.3 1.8 7 5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 12h4l2-3 2.2 6 2-3H19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
-<main class="shell">
-  <aside class="story" aria-label="Tentang StuntBot">
-    <div class="story-art" aria-hidden="true"><img src="/assets/Tampilan%20Login.png" alt=""></div>
-    <div class="story-content">
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#icon-spark"/></svg> PEDULI TUMBUH KEMBANG</span>
-      <h1>Langkah kecil,<br>masa depan<br>lebih sehat.</h1>
-      <p class="story-copy">Pantau pertumbuhan anak dengan lebih mudah. Catat data, lihat perkembangan, dan dukung setiap langkah tumbuh kembang.</p>
-    </div>
-    <div>
-      <div class="illustration"><div class="illustration-icon"><svg aria-hidden="true"><use href="#icon-heart"/></svg></div><div><strong>Perhatian hari ini, kesehatan esok hari.</strong><span>Data teratur membantu pemantauan lebih baik.</span></div></div>
-      <p class="story-foot">StuntBot · Teman pemantauan tumbuh kembang</p>
-    </div>
-  </aside>
-  <section class="auth-side">
-    <div class="auth-wrap">
-      <header class="welcome"><h2 id="welcomeTitle">Selamat datang kembali</h2><p id="welcomeCopy">Masuk untuk melanjutkan pemantauan tumbuh kembang.</p></header>
-      <div class="card">
-        <div class="tabs" role="tablist" aria-label="Pilih akses pengguna">
-          <button class="tab" id="loginTab" type="button" role="tab" aria-selected="true">Masuk</button>
-          <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">Buat akun</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c746e" />
+    <title>Masuk | StuntBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="icon-sprite"
+      aria-hidden="true"
+    >
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path
+          d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+        <path
+          d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect
+          x="3"
+          y="5"
+          width="18"
+          height="14"
+          rx="3"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <path
+          d="m4 7 8 6 8-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <circle
+          cx="12"
+          cy="8"
+          r="3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <path
+          d="M5 20c.7-3.5 3-5.3 7-5.3s6.3 1.8 7 5.3"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect
+          x="4"
+          y="10"
+          width="16"
+          height="11"
+          rx="2.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <path
+          d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24">
+        <path
+          d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <circle
+          cx="12"
+          cy="12"
+          r="2.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path
+          d="M4 12h15m-6-6 6 6-6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path
+          d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M5 12h4l2-3 2.2 6 2-3H19"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+    <main class="shell">
+      <aside class="story" aria-label="Tentang StuntBot">
+        <div class="story-art" aria-hidden="true">
+          <img src="/assets/Tampilan%20Login.png" alt="" />
         </div>
-        <form class="form" id="loginForm">
-          <h3 class="form-title">Masuk ke akun Anda</h3><p class="form-subtitle">Masukkan Gmail, kata sandi, dan nomor HP yang terdaftar pada akun Anda.</p>
-          <div class="field"><label for="loginEmail">Gmail</label><div class="control"><svg class="leading" aria-hidden="true"><use href="#icon-mail"/></svg><input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required></div></div>
-          <div class="field"><label for="loginPassword">Kata sandi</label><div class="control"><svg class="leading" aria-hidden="true"><use href="#icon-lock"/></svg><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required></div></div>
-          <div class="field"><label for="loginPhone">Nomor HP orang tua/wali</label><div class="control"><svg class="leading" aria-hidden="true"><use href="#icon-user"/></svg><input id="loginPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 08123456789" required></div></div>
-          <button class="primary" type="submit">Masuk <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-          <p class="notice" id="loginNotice" role="status" aria-live="polite"></p>
-          <p class="switch-copy">Belum punya akun? <button type="button" data-switch="signup">Buat akun</button></p>
-        </form>
-        <form class="form" id="signupForm" hidden>
-          <h3 class="form-title">Buat akun StuntBot</h3><p class="form-subtitle">Mulai pantau tumbuh kembang dengan lebih teratur.</p>
-          <div class="field"><label for="signupName">Nama lengkap</label><div class="control"><svg class="leading" aria-hidden="true"><use href="#icon-user"/></svg><input id="signupName" name="name" autocomplete="name" placeholder="Nama Anda" required></div></div>
-          <div class="field"><label for="signupEmail">Gmail</label><div class="control"><svg class="leading" aria-hidden="true"><use href="#icon-mail"/></svg><input id="signupEmail" name="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required></div></div>
-          <div class="field"><label for="signupPhone">Nomor HP orang tua/wali</label><div class="control"><svg class="leading" aria-hidden="true"><use href="#icon-user"/></svg><input id="signupPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 08123456789" required></div></div>
-          <div class="field"><label for="signupPassword">Kata sandi</label><div class="control"><svg class="leading" aria-hidden="true"><use href="#icon-lock"/></svg><input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter" required><button class="reveal" type="button" data-toggle-password="signupPassword" aria-label="Tampilkan kata sandi"><svg aria-hidden="true"><use href="#icon-eye"/></svg></button></div><div class="strength"><span id="strengthLabel">Gunakan minimal 8 karakter</span><span class="strength-bar"><i id="strengthBar"></i></span></div></div>
-          <div class="field"><label for="confirmPassword">Ulangi kata sandi</label><div class="control"><svg class="leading" aria-hidden="true"><use href="#icon-lock"/></svg><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi" required></div></div>
-          <button class="primary" type="submit">Buat akun <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-          <p class="notice" id="signupNotice" role="status" aria-live="polite"></p>
-          <p class="legal">Verifikasi admin diperlukan untuk mengaktifkan chat Telegram. Anda tetap dapat masuk untuk melihat data dan jadwal.</p>
-          <p class="switch-copy">Sudah punya akun? <button type="button" data-switch="login">Masuk</button></p>
-        </form>
-      </div>
-      <p class="admin-entry">Petugas admin? <a href="/pages/admin.html">Masuk melalui halaman admin</a></p>
-    </div>
-  </section>
-</main>
-<script>
-  const loginForm = document.getElementById("loginForm");
-  const signupForm = document.getElementById("signupForm");
-  const loginPhone = document.getElementById("loginPhone");
-  const loginNotice = document.getElementById("loginNotice");
-  const signupNotice = document.getElementById("signupNotice");
+        <div class="story-content">
+          <span class="eyebrow"
+            ><svg aria-hidden="true"><use href="#icon-spark" /></svg> PEDULI
+            TUMBUH KEMBANG</span
+          >
+          <h1>Langkah kecil,<br />masa depan<br />lebih sehat.</h1>
+          <p class="story-copy">
+            Pantau pertumbuhan anak dengan lebih mudah. Catat data, lihat
+            perkembangan, dan dukung setiap langkah tumbuh kembang.
+          </p>
+        </div>
+        <div>
+          <div class="illustration">
+            <div class="illustration-icon">
+              <svg aria-hidden="true"><use href="#icon-heart" /></svg>
+            </div>
+            <div>
+              <strong>Perhatian hari ini, kesehatan esok hari.</strong
+              ><span>Data teratur membantu pemantauan lebih baik.</span>
+            </div>
+          </div>
+          <p class="story-foot">StuntBot · Teman pemantauan tumbuh kembang</p>
+        </div>
+      </aside>
+      <section class="auth-side">
+        <div class="auth-wrap">
+          <header class="welcome">
+            <h2 id="welcomeTitle">Selamat datang kembali</h2>
+            <p id="welcomeCopy">
+              Masuk untuk melanjutkan pemantauan tumbuh kembang.
+            </p>
+          </header>
+          <div class="card">
+            <div class="tabs" role="tablist" aria-label="Pilih akses pengguna">
+              <button
+                class="tab"
+                id="loginTab"
+                type="button"
+                role="tab"
+                aria-selected="true"
+              >
+                Masuk
+              </button>
+              <button
+                class="tab"
+                id="signupTab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                Buat akun
+              </button>
+            </div>
+            <form class="form" id="loginForm">
+              <h3 class="form-title">Masuk ke akun Anda</h3>
+              <p class="form-subtitle">
+                Masukkan Gmail, kata sandi, dan nomor HP yang terdaftar pada
+                akun Anda.
+              </p>
+              <div class="field">
+                <label for="loginEmail">Gmail</label>
+                <div class="control">
+                  <svg class="leading" aria-hidden="true">
+                    <use href="#icon-mail" /></svg
+                  ><input
+                    id="loginEmail"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="nama@gmail.com"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="loginPassword">Kata sandi</label>
+                <div class="control">
+                  <svg class="leading" aria-hidden="true">
+                    <use href="#icon-lock" /></svg
+                  ><input
+                    id="loginPassword"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Masukkan kata sandi"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="loginPhone">Nomor HP orang tua/wali</label>
+                <div class="control">
+                  <svg class="leading" aria-hidden="true">
+                    <use href="#icon-user" /></svg
+                  ><input
+                    id="loginPhone"
+                    name="phone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    placeholder="Contoh: 08123456789"
+                    required
+                  />
+                </div>
+              </div>
+              <button class="primary" type="submit">
+                Masuk <svg aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </button>
+              <p
+                class="notice"
+                id="loginNotice"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <p class="switch-copy">
+                Belum punya akun?
+                <button type="button" data-switch="signup">Buat akun</button>
+              </p>
+            </form>
+            <form class="form" id="signupForm" hidden>
+              <h3 class="form-title">Buat akun StuntBot</h3>
+              <p class="form-subtitle">
+                Mulai pantau tumbuh kembang dengan lebih teratur.
+              </p>
+              <div class="field">
+                <label for="signupName">Nama lengkap</label>
+                <div class="control">
+                  <svg class="leading" aria-hidden="true">
+                    <use href="#icon-user" /></svg
+                  ><input
+                    id="signupName"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Nama Anda"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="signupEmail">Gmail</label>
+                <div class="control">
+                  <svg class="leading" aria-hidden="true">
+                    <use href="#icon-mail" /></svg
+                  ><input
+                    id="signupEmail"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="nama@gmail.com"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="signupPhone">Nomor HP orang tua/wali</label>
+                <div class="control">
+                  <svg class="leading" aria-hidden="true">
+                    <use href="#icon-user" /></svg
+                  ><input
+                    id="signupPhone"
+                    name="phone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    placeholder="Contoh: 08123456789"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="signupPassword">Kata sandi</label>
+                <div class="control">
+                  <svg class="leading" aria-hidden="true">
+                    <use href="#icon-lock" /></svg
+                  ><input
+                    id="signupPassword"
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    placeholder="Minimal 8 karakter"
+                    required
+                  /><button
+                    class="reveal"
+                    type="button"
+                    data-toggle-password="signupPassword"
+                    aria-label="Tampilkan kata sandi"
+                  >
+                    <svg aria-hidden="true"><use href="#icon-eye" /></svg>
+                  </button>
+                </div>
+                <div class="strength">
+                  <span id="strengthLabel">Gunakan minimal 8 karakter</span
+                  ><span class="strength-bar"><i id="strengthBar"></i></span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="confirmPassword">Ulangi kata sandi</label>
+                <div class="control">
+                  <svg class="leading" aria-hidden="true">
+                    <use href="#icon-lock" /></svg
+                  ><input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Ulangi kata sandi"
+                    required
+                  />
+                </div>
+              </div>
+              <button class="primary" type="submit">
+                Buat akun
+                <svg aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </button>
+              <p
+                class="notice"
+                id="signupNotice"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <p class="legal">
+                Verifikasi admin diperlukan untuk mengaktifkan chat Telegram.
+                Anda tetap dapat masuk untuk melihat data dan jadwal.
+              </p>
+              <p class="switch-copy">
+                Sudah punya akun?
+                <button type="button" data-switch="login">Masuk</button>
+              </p>
+            </form>
+          </div>
+          <p class="admin-entry">
+            Petugas admin?
+            <a href="/pages/admin.html">Masuk melalui halaman admin</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+      const loginPhone = document.getElementById("loginPhone");
+      const loginNotice = document.getElementById("loginNotice");
+      const signupNotice = document.getElementById("signupNotice");
 
-  function showMode(mode) {
-    const isSignup = mode === "signup";
-    loginForm.hidden = isSignup;
-    signupForm.hidden = !isSignup;
-    document.getElementById("loginTab").setAttribute("aria-selected", String(!isSignup));
-    document.getElementById("signupTab").setAttribute("aria-selected", String(isSignup));
-    document.getElementById("welcomeTitle").textContent = isSignup ? "Buat akun StuntBot" : "Selamat datang kembali";
-    document.getElementById("welcomeCopy").textContent = isSignup
-      ? "Daftarkan identitas dan nomor HP Anda."
-      : "Masuk dengan Gmail dan kata sandi akun Anda.";
-  }
+      function showMode(mode) {
+        const isSignup = mode === "signup";
+        loginForm.hidden = isSignup;
+        signupForm.hidden = !isSignup;
+        document
+          .getElementById("loginTab")
+          .setAttribute("aria-selected", String(!isSignup));
+        document
+          .getElementById("signupTab")
+          .setAttribute("aria-selected", String(isSignup));
+        document.getElementById("welcomeTitle").textContent = isSignup
+          ? "Buat akun StuntBot"
+          : "Selamat datang kembali";
+        document.getElementById("welcomeCopy").textContent = isSignup
+          ? "Daftarkan identitas dan nomor HP Anda."
+          : "Masuk dengan Gmail dan kata sandi akun Anda.";
+      }
 
-  document.getElementById("loginTab").addEventListener("click", () => showMode("login"));
-  document.getElementById("signupTab").addEventListener("click", () => showMode("signup"));
-  document.querySelectorAll("[data-switch]").forEach(button => {
-    button.addEventListener("click", () => showMode(button.dataset.switch));
-  });
-
-  signupForm.addEventListener("submit", async event => {
-    event.preventDefault();
-    signupNotice.className = "notice";
-    signupNotice.textContent = "Membuat akun…";
-    const form = new FormData(signupForm);
-    const password = String(form.get("password") || "");
-    if (password !== String(form.get("confirmPassword") || "")) {
-      signupNotice.className = "notice error";
-      signupNotice.textContent = "Konfirmasi kata sandi belum cocok.";
-      return;
-    }
-
-    const button = signupForm.querySelector('button[type="submit"]');
-    button.disabled = true;
-    try {
-      const response = await fetch("/api/user/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.get("name"),
-          email: form.get("email"),
-          password,
-          phone: form.get("phone"),
-        }),
+      document
+        .getElementById("loginTab")
+        .addEventListener("click", () => showMode("login"));
+      document
+        .getElementById("signupTab")
+        .addEventListener("click", () => showMode("signup"));
+      document.querySelectorAll("[data-switch]").forEach((button) => {
+        button.addEventListener("click", () => showMode(button.dataset.switch));
       });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Akun gagal dibuat.");
-      signupForm.reset();
-      showMode("login");
-      loginNotice.className = "notice success";
-      loginNotice.textContent = result.message;
-    } catch (error) {
-      signupNotice.className = "notice error";
-      signupNotice.textContent = error.message || "Server tidak dapat dihubungi.";
-    } finally {
-      button.disabled = false;
-    }
-  });
 
-  loginForm.addEventListener("submit", async event => {
-    event.preventDefault();
-    loginNotice.className = "notice";
-    loginNotice.textContent = "Memeriksa akun dan status nomor HP…";
-    const button = loginForm.querySelector('button[type="submit"]');
-    const form = new FormData(loginForm);
-    button.disabled = true;
-    try {
-      const response = await fetch("/api/user/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.get("email"), password: form.get("password"), phone: loginPhone.value }),
+      signupForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        signupNotice.className = "notice";
+        signupNotice.textContent = "Membuat akun…";
+        const form = new FormData(signupForm);
+        const password = String(form.get("password") || "");
+        if (password !== String(form.get("confirmPassword") || "")) {
+          signupNotice.className = "notice error";
+          signupNotice.textContent = "Konfirmasi kata sandi belum cocok.";
+          return;
+        }
+
+        const button = signupForm.querySelector('button[type="submit"]');
+        button.disabled = true;
+        try {
+          const response = await fetch("/api/user/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: form.get("name"),
+              email: form.get("email"),
+              password,
+              phone: form.get("phone"),
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success)
+            throw new Error(result.message || "Akun gagal dibuat.");
+          signupForm.reset();
+          showMode("login");
+          loginNotice.className = "notice success";
+          loginNotice.textContent = result.message;
+        } catch (error) {
+          signupNotice.className = "notice error";
+          signupNotice.textContent =
+            error.message || "Server tidak dapat dihubungi.";
+        } finally {
+          button.disabled = false;
+        }
       });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Login gagal.");
-      window.location.replace("pages/home.html");
-    } catch (error) {
-      loginNotice.className = "notice error";
-      loginNotice.textContent = error.message || "Server tidak dapat dihubungi.";
-    } finally {
-      button.disabled = false;
-    }
-  });
 
-  fetch("/api/user/session").then(response => {
-    if (response.ok) window.location.replace("pages/home.html");
-  });
-</script>
-</body>
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        loginNotice.className = "notice";
+        loginNotice.textContent = "Memeriksa akun dan status nomor HP…";
+        const button = loginForm.querySelector('button[type="submit"]');
+        const form = new FormData(loginForm);
+        button.disabled = true;
+        try {
+          const response = await fetch("/api/user/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: form.get("email"),
+              password: form.get("password"),
+              phone: loginPhone.value,
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success)
+            throw new Error(result.message || "Login gagal.");
+          window.location.replace("pages/home.html");
+        } catch (error) {
+          loginNotice.className = "notice error";
+          loginNotice.textContent =
+            error.message || "Server tidak dapat dihubungi.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      fetch("/api/user/session").then((response) => {
+        if (response.ok) window.location.replace("pages/home.html");
+      });
+    </script>
+  </body>
 </html>
-
-
-

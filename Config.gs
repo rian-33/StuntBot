@@ -17,9 +17,12 @@ const CHATBOT = Object.freeze({
 
 /** Store this token in Apps Script > Project Settings > Script Properties. */
 function getTelegramBotToken_() {
-  var token = PropertiesService.getScriptProperties().getProperty("TELEGRAM_TOKEN");
+  var token =
+    PropertiesService.getScriptProperties().getProperty("TELEGRAM_TOKEN");
   if (!token || !token.trim()) {
-    throw new Error("Atur TELEGRAM_TOKEN pada Script Properties terlebih dahulu.");
+    throw new Error(
+      "Atur TELEGRAM_TOKEN pada Script Properties terlebih dahulu.",
+    );
   }
   return token.trim();
 }
@@ -41,12 +44,15 @@ function getWebhookSecret_() {
 function getWebAppUrl_() {
   var url = PropertiesService.getScriptProperties().getProperty("WEB_APP_URL");
   if (!url) {
-    throw new Error("Atur WEB_APP_URL pada Script Properties dengan URL Web App yang berakhir /exec.");
+    throw new Error(
+      "Atur WEB_APP_URL pada Script Properties dengan URL Web App yang berakhir /exec.",
+    );
   }
   url = url.trim();
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) {
-    throw new Error("WEB_APP_URL harus URL deployment produksi yang berakhir /exec, bukan /dev.");
+    throw new Error(
+      "WEB_APP_URL harus URL deployment produksi yang berakhir /exec, bukan /dev.",
+    );
   }
   return url;
 }
-

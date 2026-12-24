@@ -1,88 +1,461 @@
-<!DOCTYPE html>
-<html lang="id"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6faf7">
-<title>Data Terbaru | StuntBot</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="view.css"></head><body>
-<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
-<symbol id="i-house" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-<symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.4 18-3.5-7.1L3 10.4 21 3Zm0 0L10.1 13.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m10-2a7 7 0 0 0-12-3L4 9m0 6a7 7 0 0 0 12 3l3-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 20c.6-3.5 2.8-5.3 6.5-5.3s5.9 1.8 6.5 5.3M16 5a3.5 3.5 0 0 1 0 6.8m2 3c2.2.7 3.4 2.4 3.8 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h17M8 15l4-4 3 2 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-<symbol id="i-empty" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM3 4h18M8 11h8m-8 4h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5m0 3h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-</svg>
-<header class="topbar"><div class="nav"><a class="brand" href="home.html"><img src="/assets/logo%20navbar.png" alt=""><span>StuntBot</span></a>
-<nav class="navlinks" aria-label="Navigasi utama"><a href="home.html"><svg aria-hidden="true"><use href="#i-house"/></svg><span>Dashboard</span></a><a href="home.html#jadwal"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Jadwal pemeriksaan</span></a><a href="view.html" class="active" aria-current="page"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>Lihat data</span></a></nav>
-<button class="logout" id="logoutButton" type="button"><svg aria-hidden="true"><use href="#i-logout"/></svg>Keluar</button></div></header>
-<main class="page">
-<div class="intro"><div><span class="eyebrow">PEMANTAUAN DATA</span><h1>Data balita terbaru</h1><p>Tinjau catatan yang tersimpan. Data ditampilkan dari Google Sheets melalui layanan StuntBot.</p></div><button class="refresh" id="refreshButton" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Muat ulang</button></div>
-<section class="summary" aria-label="Ringkasan data">
-<div class="metric"><span class="metric-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><div><strong id="totalCount">—</strong><span>Data ditampilkan</span></div></div>
-<div class="metric"><span class="metric-icon warn"><svg aria-hidden="true"><use href="#i-alert"/></svg></span><div><strong id="flagCount">—</strong><span>Status ditandai petugas</span></div></div>
-<div class="metric"><span class="metric-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong id="updatedAt">—</strong><span>Pembaruan terakhir</span></div></div>
-</section>
-<section class="panel" aria-label="Daftar data balita">
-<div class="toolbar"><label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Cari nama atau posisi ukur…" autocomplete="off"></label>
-<div class="filters" role="group" aria-label="Filter status"><button class="filter" type="button" data-filter="all" aria-pressed="true">Semua</button><button class="filter" type="button" data-filter="yes" aria-pressed="false">Ditandai</button><button class="filter" type="button" data-filter="no" aria-pressed="false">Tidak ditandai</button></div></div>
-<div id="loadingState" class="state"><div class="state-inner"><div class="skeleton"></div><div class="skeleton skeleton-short"></div><p class="loading-copy">Mengambil data tersimpan…</p></div></div>
-<div id="emptyState" class="state" hidden><div class="state-inner"><span class="state-icon"><svg aria-hidden="true"><use href="#i-empty"/></svg></span><h2 id="emptyTitle">Belum ada data</h2><p id="emptyCopy">Data yang dicatat oleh petugas akan muncul di halaman ini.</p></div></div>
-<div id="errorState" class="state" hidden><div class="state-inner"><span class="state-icon error"><svg aria-hidden="true"><use href="#i-alert"/></svg></span><h2>Data belum dapat dimuat</h2><p id="errorCopy">Pastikan server dan koneksi Google Sheets tersedia.</p><button class="retry" id="retryButton" type="button">Coba lagi</button></div></div>
-<div class="table-wrap" id="tableWrap" hidden><table><thead><tr><th>Nama</th><th>Jenis kelamin</th><th>Tanggal lahir</th><th>Tanggal ukur</th><th>Tinggi</th><th>Posisi ukur</th><th>Status catatan</th></tr></thead><tbody id="recordRows"></tbody></table></div>
-<div class="state no-match" id="noMatch" hidden><div class="state-inner"><h2>Tidak ada hasil</h2><p>Coba kata kunci atau filter yang berbeda.</p></div></div>
-<div class="panel-foot"><span>Menampilkan maksimal 10 catatan terbaru.</span><span id="resultCount">Memuat…</span></div>
-</section></main>
-<script>
-const $=id=>document.getElementById(id), rows=$("recordRows"), filters=[...document.querySelectorAll(".filter")];
-let records=[],activeFilter="all";
-Promise.all([fetch("/api/user/session"),fetch("/api/admin/session")]).then(responses=>{if(!responses.some(response=>response.ok))window.location.replace("../index.html")});
-$("logoutButton").addEventListener("click",async()=>{await Promise.all([fetch("/api/user/logout",{method:"POST"}),fetch("/api/admin/logout",{method:"POST"})]);window.location.replace("../index.html")});
-$("searchInput").addEventListener("input",renderRecords);
-filters.forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.filter;filters.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));renderRecords()}));
-$("refreshButton").addEventListener("click",loadRecords);$("retryButton").addEventListener("click",loadRecords);
-function statusValue(record){return record.isStunted===true||String(record.isStunted).toUpperCase()==="TRUE"}
-function makeCell(text,className){const td=document.createElement("td");td.textContent=text||"—";if(className)td.className=className;return td}
-function renderRecords(){
- const query=$("searchInput").value.trim().toLocaleLowerCase("id");
- const selected=records.filter(record=>{
-  const isFlagged=statusValue(record);
-  const matchesFilter=activeFilter==="all"||(activeFilter==="yes"&&isFlagged)||(activeFilter==="no"&&!isFlagged);
-  const matchesQuery=[record.nama,record.posisiUkur,record.jenisKelamin].some(value=>String(value||"").toLocaleLowerCase("id").includes(query));
-  return matchesFilter&&matchesQuery;
- });
- rows.replaceChildren();
- selected.forEach(record=>{
-  const tr=document.createElement("tr");
-  const name=document.createElement("td");name.className="name";name.textContent=record.nama||"—";
-  const gender=document.createElement("td");gender.textContent=record.jenisKelamin==="L"?"Laki-laki":record.jenisKelamin==="P"?"Perempuan":record.jenisKelamin||"—";
-  const height=record.tinggiCm?record.tinggiCm+" cm":"—";
-  const status=document.createElement("td");const badge=document.createElement("span");const flagged=statusValue(record);badge.className="badge "+(flagged?"yes":"no");badge.textContent=flagged?"Ditandai":"Tidak ditandai";status.appendChild(badge);
-  tr.append(name,gender,makeCell(record.tanggalLahir),makeCell(record.tanggalUkur),makeCell(height),makeCell(record.posisiUkur),status);rows.appendChild(tr);
- });
- $("tableWrap").hidden=selected.length===0;
- $("noMatch").hidden=selected.length!==0||records.length===0;
- $("emptyState").hidden=records.length!==0;
- if(records.length===0){$("emptyTitle").textContent="Belum ada data";$("emptyCopy").textContent="Catatan yang sudah tersimpan akan tampil di sini."}
- else if(selected.length===0){$("emptyTitle").textContent="Tidak ada hasil"}
- $("resultCount").textContent="Menampilkan "+selected.length+" dari "+records.length+" data";
- $("totalCount").textContent=records.length;
- $("flagCount").textContent=records.filter(statusValue).length;
-}
-async function loadRecords(){
- const button=$("refreshButton");button.disabled=true;$("tableWrap").hidden=true;$("emptyState").hidden=true;$("errorState").hidden=true;$("noMatch").hidden=true;$("loadingState").hidden=false;$("resultCount").textContent="Memuat…";
- try{
-  const response=await fetch("/api/records",{headers:{Accept:"application/json"}});
-  const result=await response.json();
-  if(!response.ok||!result.success||!Array.isArray(result.data))throw new Error(result.message||"Periksa konfigurasi server dan Apps Script.");
-  records=result.data;$("updatedAt").textContent=new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit"}).format(new Date());$("loadingState").hidden=true;renderRecords();
- }catch(error){
-  $("loadingState").hidden=true;$("errorState").hidden=false;$("errorCopy").textContent=error.message||"Pastikan server dan koneksi Google Sheets tersedia.";$("resultCount").textContent="Gagal memuat";
- }finally{button.disabled=false}
-}
-loadRecords();
-</script></body></html>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6faf7" />
+    <title>Data Terbaru | StuntBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="view.css" />
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="icon-sprite"
+      aria-hidden="true"
+    >
+      <symbol id="i-house" viewBox="0 0 24 24">
+        <path
+          d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path
+          d="m21 3-7.4 18-3.5-7.1L3 10.4 21 3Zm0 0L10.1 13.9"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24">
+        <path
+          d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path
+          d="M20 7v5h-5M4 17v-5h5m10-2a7 7 0 0 0-12-3L4 9m0 6a7 7 0 0 0 12 3l3-2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle
+          cx="10.8"
+          cy="10.8"
+          r="6.8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <path
+          d="m16 16 5 5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle
+          cx="9"
+          cy="8"
+          r="3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <path
+          d="M2.5 20c.6-3.5 2.8-5.3 6.5-5.3s5.9 1.8 6.5 5.3M16 5a3.5 3.5 0 0 1 0 6.8m2 3c2.2.7 3.4 2.4 3.8 5.2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path
+          d="M4 20V4m0 16h17M8 15l4-4 3 2 5-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <path
+          d="M12 7v5l3 2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-empty" viewBox="0 0 24 24">
+        <path
+          d="M4 7h16v13H4zM3 4h18M8 11h8m-8 4h5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path
+          d="M12 3 2.8 20h18.4L12 3Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M12 9v5m0 3h.01"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <div class="nav">
+        <a class="brand" href="home.html"
+          ><img src="/assets/logo%20navbar.png" alt="" /><span
+            >StuntBot</span
+          ></a
+        >
+        <nav class="navlinks" aria-label="Navigasi utama">
+          <a href="home.html"
+            ><svg aria-hidden="true"><use href="#i-house" /></svg
+            ><span>Dashboard</span></a
+          ><a href="home.html#jadwal"
+            ><svg aria-hidden="true"><use href="#i-clock" /></svg
+            ><span>Jadwal pemeriksaan</span></a
+          ><a href="view.html" class="active" aria-current="page"
+            ><svg aria-hidden="true"><use href="#i-chart" /></svg
+            ><span>Lihat data</span></a
+          >
+        </nav>
+        <button class="logout" id="logoutButton" type="button">
+          <svg aria-hidden="true"><use href="#i-logout" /></svg>Keluar
+        </button>
+      </div>
+    </header>
+    <main class="page">
+      <div class="intro">
+        <div>
+          <span class="eyebrow">PEMANTAUAN DATA</span>
+          <h1>Data balita terbaru</h1>
+          <p>
+            Tinjau catatan yang tersimpan. Data ditampilkan dari Google Sheets
+            melalui layanan StuntBot.
+          </p>
+        </div>
+        <button class="refresh" id="refreshButton" type="button">
+          <svg aria-hidden="true"><use href="#i-refresh" /></svg>Muat ulang
+        </button>
+      </div>
+      <section class="summary" aria-label="Ringkasan data">
+        <div class="metric">
+          <span class="metric-icon"
+            ><svg aria-hidden="true"><use href="#i-users" /></svg
+          ></span>
+          <div>
+            <strong id="totalCount">—</strong><span>Data ditampilkan</span>
+          </div>
+        </div>
+        <div class="metric">
+          <span class="metric-icon warn"
+            ><svg aria-hidden="true"><use href="#i-alert" /></svg
+          ></span>
+          <div>
+            <strong id="flagCount">—</strong
+            ><span>Status ditandai petugas</span>
+          </div>
+        </div>
+        <div class="metric">
+          <span class="metric-icon"
+            ><svg aria-hidden="true"><use href="#i-clock" /></svg
+          ></span>
+          <div>
+            <strong id="updatedAt">—</strong><span>Pembaruan terakhir</span>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-label="Daftar data balita">
+        <div class="toolbar">
+          <label class="search"
+            ><svg aria-hidden="true"><use href="#i-search" /></svg
+            ><input
+              id="searchInput"
+              type="search"
+              placeholder="Cari nama atau posisi ukur…"
+              autocomplete="off"
+          /></label>
+          <div class="filters" role="group" aria-label="Filter status">
+            <button
+              class="filter"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              Semua</button
+            ><button
+              class="filter"
+              type="button"
+              data-filter="yes"
+              aria-pressed="false"
+            >
+              Ditandai</button
+            ><button
+              class="filter"
+              type="button"
+              data-filter="no"
+              aria-pressed="false"
+            >
+              Tidak ditandai
+            </button>
+          </div>
+        </div>
+        <div id="loadingState" class="state">
+          <div class="state-inner">
+            <div class="skeleton"></div>
+            <div class="skeleton skeleton-short"></div>
+            <p class="loading-copy">Mengambil data tersimpan…</p>
+          </div>
+        </div>
+        <div id="emptyState" class="state" hidden>
+          <div class="state-inner">
+            <span class="state-icon"
+              ><svg aria-hidden="true"><use href="#i-empty" /></svg
+            ></span>
+            <h2 id="emptyTitle">Belum ada data</h2>
+            <p id="emptyCopy">
+              Data yang dicatat oleh petugas akan muncul di halaman ini.
+            </p>
+          </div>
+        </div>
+        <div id="errorState" class="state" hidden>
+          <div class="state-inner">
+            <span class="state-icon error"
+              ><svg aria-hidden="true"><use href="#i-alert" /></svg
+            ></span>
+            <h2>Data belum dapat dimuat</h2>
+            <p id="errorCopy">
+              Pastikan server dan koneksi Google Sheets tersedia.
+            </p>
+            <button class="retry" id="retryButton" type="button">
+              Coba lagi
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap" id="tableWrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Jenis kelamin</th>
+                <th>Tanggal lahir</th>
+                <th>Tanggal ukur</th>
+                <th>Tinggi</th>
+                <th>Posisi ukur</th>
+                <th>Status catatan</th>
+              </tr>
+            </thead>
+            <tbody id="recordRows"></tbody>
+          </table>
+        </div>
+        <div class="state no-match" id="noMatch" hidden>
+          <div class="state-inner">
+            <h2>Tidak ada hasil</h2>
+            <p>Coba kata kunci atau filter yang berbeda.</p>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <span>Menampilkan maksimal 10 catatan terbaru.</span
+          ><span id="resultCount">Memuat…</span>
+        </div>
+      </section>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        rows = $("recordRows"),
+        filters = [...document.querySelectorAll(".filter")];
+      let records = [],
+        activeFilter = "all";
+      Promise.all([
+        fetch("/api/user/session"),
+        fetch("/api/admin/session"),
+      ]).then((responses) => {
+        if (!responses.some((response) => response.ok))
+          window.location.replace("../index.html");
+      });
+      $("logoutButton").addEventListener("click", async () => {
+        await Promise.all([
+          fetch("/api/user/logout", { method: "POST" }),
+          fetch("/api/admin/logout", { method: "POST" }),
+        ]);
+        window.location.replace("../index.html");
+      });
+      $("searchInput").addEventListener("input", renderRecords);
+      filters.forEach((button) =>
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          filters.forEach((item) =>
+            item.setAttribute("aria-pressed", String(item === button)),
+          );
+          renderRecords();
+        }),
+      );
+      $("refreshButton").addEventListener("click", loadRecords);
+      $("retryButton").addEventListener("click", loadRecords);
+      function statusValue(record) {
+        return (
+          record.isStunted === true ||
+          String(record.isStunted).toUpperCase() === "TRUE"
+        );
+      }
+      function makeCell(text, className) {
+        const td = document.createElement("td");
+        td.textContent = text || "—";
+        if (className) td.className = className;
+        return td;
+      }
+      function renderRecords() {
+        const query = $("searchInput").value.trim().toLocaleLowerCase("id");
+        const selected = records.filter((record) => {
+          const isFlagged = statusValue(record);
+          const matchesFilter =
+            activeFilter === "all" ||
+            (activeFilter === "yes" && isFlagged) ||
+            (activeFilter === "no" && !isFlagged);
+          const matchesQuery = [
+            record.nama,
+            record.posisiUkur,
+            record.jenisKelamin,
+          ].some((value) =>
+            String(value || "")
+              .toLocaleLowerCase("id")
+              .includes(query),
+          );
+          return matchesFilter && matchesQuery;
+        });
+        rows.replaceChildren();
+        selected.forEach((record) => {
+          const tr = document.createElement("tr");
+          const name = document.createElement("td");
+          name.className = "name";
+          name.textContent = record.nama || "—";
+          const gender = document.createElement("td");
+          gender.textContent =
+            record.jenisKelamin === "L"
+              ? "Laki-laki"
+              : record.jenisKelamin === "P"
+                ? "Perempuan"
+                : record.jenisKelamin || "—";
+          const height = record.tinggiCm ? record.tinggiCm + " cm" : "—";
+          const status = document.createElement("td");
+          const badge = document.createElement("span");
+          const flagged = statusValue(record);
+          badge.className = "badge " + (flagged ? "yes" : "no");
+          badge.textContent = flagged ? "Ditandai" : "Tidak ditandai";
+          status.appendChild(badge);
+          tr.append(
+            name,
+            gender,
+            makeCell(record.tanggalLahir),
+            makeCell(record.tanggalUkur),
+            makeCell(height),
+            makeCell(record.posisiUkur),
+            status,
+          );
+          rows.appendChild(tr);
+        });
+        $("tableWrap").hidden = selected.length === 0;
+        $("noMatch").hidden = selected.length !== 0 || records.length === 0;
+        $("emptyState").hidden = records.length !== 0;
+        if (records.length === 0) {
+          $("emptyTitle").textContent = "Belum ada data";
+          $("emptyCopy").textContent =
+            "Catatan yang sudah tersimpan akan tampil di sini.";
+        } else if (selected.length === 0) {
+          $("emptyTitle").textContent = "Tidak ada hasil";
+        }
+        $("resultCount").textContent =
+          "Menampilkan " +
+          selected.length +
+          " dari " +
+          records.length +
+          " data";
+        $("totalCount").textContent = records.length;
+        $("flagCount").textContent = records.filter(statusValue).length;
+      }
+      async function loadRecords() {
+        const button = $("refreshButton");
+        button.disabled = true;
+        $("tableWrap").hidden = true;
+        $("emptyState").hidden = true;
+        $("errorState").hidden = true;
+        $("noMatch").hidden = true;
+        $("loadingState").hidden = false;
+        $("resultCount").textContent = "Memuat…";
+        try {
+          const response = await fetch("/api/records", {
+            headers: { Accept: "application/json" },
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success || !Array.isArray(result.data))
+            throw new Error(
+              result.message || "Periksa konfigurasi server dan Apps Script.",
+            );
+          records = result.data;
+          $("updatedAt").textContent = new Intl.DateTimeFormat("id-ID", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }).format(new Date());
+          $("loadingState").hidden = true;
+          renderRecords();
+        } catch (error) {
+          $("loadingState").hidden = true;
+          $("errorState").hidden = false;
+          $("errorCopy").textContent =
+            error.message ||
+            "Pastikan server dan koneksi Google Sheets tersedia.";
+          $("resultCount").textContent = "Gagal memuat";
+        } finally {
+          button.disabled = false;
+        }
+      }
+      loadRecords();
+    </script>
+  </body>
+</html>

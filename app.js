@@ -72,12 +72,10 @@ app.post("/api/admin/login", (req, res) => {
   const expectedUser = process.env.ADMIN_USERNAME;
   const expectedPassword = process.env.ADMIN_PASSWORD;
   if (!expectedUser || !expectedPassword)
-    return res
-      .status(503)
-      .json({
-        success: false,
-        message: "Kredensial admin belum dikonfigurasi.",
-      });
+    return res.status(503).json({
+      success: false,
+      message: "Kredensial admin belum dikonfigurasi.",
+    });
   const safeEqual = (a, b) => {
     const left = Buffer.from(a),
       right = Buffer.from(b);
@@ -87,12 +85,10 @@ app.post("/api/admin/login", (req, res) => {
     !safeEqual(username, expectedUser) ||
     !safeEqual(password, expectedPassword)
   )
-    return res
-      .status(401)
-      .json({
-        success: false,
-        message: "Username atau kata sandi tidak sesuai.",
-      });
+    return res.status(401).json({
+      success: false,
+      message: "Username atau kata sandi tidak sesuai.",
+    });
   const sessionId = crypto.randomBytes(32).toString("hex");
   sessions.set(sessionId, { expires: Date.now() + 8 * 60 * 60 * 1000 });
   res.setHeader(
@@ -116,12 +112,10 @@ app.post("/api/user/login", (req, res) => {
     req.body && req.body.password,
   );
   if (!account || account.phone !== phone) {
-    return res
-      .status(401)
-      .json({
-        success: false,
-        message: "Gmail, kata sandi, atau nomor HP tidak sesuai.",
-      });
+    return res.status(401).json({
+      success: false,
+      message: "Gmail, kata sandi, atau nomor HP tidak sesuai.",
+    });
   }
 
   const sessionId = crypto.randomBytes(32).toString("hex");
@@ -138,21 +132,17 @@ app.post("/api/user/login", (req, res) => {
 app.post("/api/user/register", (req, res) => {
   try {
     const account = userAccount.register(req.body);
-    return res
-      .status(201)
-      .json({
-        success: true,
-        account,
-        message:
-          "Akun berhasil dibuat. Anda dapat masuk sekarang; verifikasi admin diperlukan untuk mengaktifkan chat Telegram.",
-      });
+    return res.status(201).json({
+      success: true,
+      account,
+      message:
+        "Akun berhasil dibuat. Anda dapat masuk sekarang; verifikasi admin diperlukan untuk mengaktifkan chat Telegram.",
+    });
   } catch (error) {
-    return res
-      .status(400)
-      .json({
-        success: false,
-        message: error.message || "Akun tidak dapat dibuat.",
-      });
+    return res.status(400).json({
+      success: false,
+      message: error.message || "Akun tidak dapat dibuat.",
+    });
   }
 });
 app.get("/api/user/session", userOnly, (req, res) =>
@@ -188,7 +178,6 @@ app.get("/api/admin/session", adminOnly, (req, res) =>
 // Serve the frontend, including public/index.html at "/".
 app.use(express.static(PUBLIC_DIR));
 
-
 // API endpoint for form submissions.
 app.post("/submit", adminOnly, formController.handleSubmit);
 app.get("/api/records", userOrAdmin, formController.handleList);
@@ -218,5 +207,3 @@ app.delete("/api/admin/schedules/:id", adminOnly, (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
-
-

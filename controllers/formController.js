@@ -17,7 +17,10 @@ function appsScriptErrorMessage(message, fallback) {
 exports.handleList = async (req, res) => {
   const sheetsEndpoint = process.env.SHEETS_ENDPOINT;
   if (!sheetsEndpoint) {
-    return res.status(503).json({ success: false, message: "SHEETS_ENDPOINT belum dikonfigurasi." });
+    return res.status(503).json({
+      success: false,
+      message: "SHEETS_ENDPOINT belum dikonfigurasi.",
+    });
   }
 
   try {
@@ -29,28 +32,41 @@ exports.handleList = async (req, res) => {
     try {
       result = JSON.parse(responseText);
     } catch (parseError) {
-      throw new Error("Apps Script tidak mengembalikan JSON. Periksa SHEETS_ENDPOINT dan deployment Web App.");
+      throw new Error(
+        "Apps Script tidak mengembalikan JSON. Periksa SHEETS_ENDPOINT dan deployment Web App.",
+      );
     }
-    if (!response.ok) throw new Error("Apps Script merespons HTTP " + response.status + ".");
+    if (!response.ok)
+      throw new Error("Apps Script merespons HTTP " + response.status + ".");
     if (result.status !== "ok" || !Array.isArray(result.data)) {
-      throw new Error(result.message || "Format data dari Apps Script tidak valid.");
+      throw new Error(
+        result.message || "Format data dari Apps Script tidak valid.",
+      );
     }
     return res.json({ success: true, data: result.data });
   } catch (error) {
     console.error("Read records error:", error.message);
-    return res.status(502).json({ success: false, message: error.message || "Gagal mengambil data dari Google Sheets." });
+    return res.status(502).json({
+      success: false,
+      message: error.message || "Gagal mengambil data dari Google Sheets.",
+    });
   }
 };
 
 exports.handleTelegramLink = async (req, res) => {
   const sheetsEndpoint = process.env.SHEETS_ENDPOINT;
   if (!sheetsEndpoint) {
-    return res.status(503).json({ success: false, message: "SHEETS_ENDPOINT belum dikonfigurasi." });
+    return res.status(503).json({
+      success: false,
+      message: "SHEETS_ENDPOINT belum dikonfigurasi.",
+    });
   }
 
   const phone = normalizeTelegramPhone((req.body && req.body.phone) || "");
   if (!/^\d{8,15}$/.test(phone)) {
-    return res.status(400).json({ success: false, message: "Nomor HP harus 8–15 digit." });
+    return res
+      .status(400)
+      .json({ success: false, message: "Nomor HP harus 8–15 digit." });
   }
 
   try {
@@ -64,28 +80,46 @@ exports.handleTelegramLink = async (req, res) => {
     try {
       result = JSON.parse(responseText);
     } catch (parseError) {
-      throw new Error("Apps Script tidak mengembalikan JSON. Periksa SHEETS_ENDPOINT dan deploy Web App versi terbaru.");
+      throw new Error(
+        "Apps Script tidak mengembalikan JSON. Periksa SHEETS_ENDPOINT dan deploy Web App versi terbaru.",
+      );
     }
-    if (!response.ok) throw new Error("Apps Script merespons HTTP " + response.status + ".");
+    if (!response.ok)
+      throw new Error("Apps Script merespons HTTP " + response.status + ".");
     if (result.status !== "ok" || !result.url) {
-      throw new Error(appsScriptErrorMessage(result.message, "Apps Script gagal membuat tautan."));
+      throw new Error(
+        appsScriptErrorMessage(
+          result.message,
+          "Apps Script gagal membuat tautan.",
+        ),
+      );
     }
     const url = validateTelegramUrl(result.url);
-    const lifetime = Number(result.expiresInSeconds) > 0 ? Number(result.expiresInSeconds) : 600;
-    telegramPairingLinks.set(phone, { url, expiresAt: Date.now() + lifetime * 1000 });
+    const lifetime =
+      Number(result.expiresInSeconds) > 0
+        ? Number(result.expiresInSeconds)
+        : 600;
+    telegramPairingLinks.set(phone, {
+      url,
+      expiresAt: Date.now() + lifetime * 1000,
+    });
     return res.json({ success: true, url });
   } catch (error) {
     console.error("Telegram link error:", error.message);
-    return res.status(502).json({ success: false, message: error.message || "Tautan bot Telegram belum dapat dibuat." });
+    return res.status(502).json({
+      success: false,
+      message: error.message || "Tautan bot Telegram belum dapat dibuat.",
+    });
   }
 };
 
-exports.lookupTelegramStatus = async value => {
+exports.lookupTelegramStatus = async (value) => {
   const sheetsEndpoint = process.env.SHEETS_ENDPOINT;
   if (!sheetsEndpoint) throw new Error("SHEETS_ENDPOINT belum dikonfigurasi.");
 
   const phone = normalizeTelegramPhone(value);
-  if (!/^\d{8,15}$/.test(phone)) throw new Error("Masukkan nomor HP 8–15 digit.");
+  if (!/^\d{8,15}$/.test(phone))
+    throw new Error("Masukkan nomor HP 8–15 digit.");
 
   const response = await fetch(sheetsEndpoint, {
     method: "POST",
@@ -97,19 +131,31 @@ exports.lookupTelegramStatus = async value => {
   try {
     result = JSON.parse(responseText);
   } catch (parseError) {
-    throw new Error("Apps Script tidak mengembalikan JSON. Deploy ulang Code.gs dan Session.gs.");
+    throw new Error(
+      "Apps Script tidak mengembalikan JSON. Deploy ulang Code.gs dan Session.gs.",
+    );
   }
-  if (!response.ok) throw new Error("Apps Script merespons HTTP " + response.status + ".");
-  if (result.status !== "ok") throw new Error(appsScriptErrorMessage(result.message, "Status Telegram tidak dapat diperiksa."));
+  if (!response.ok)
+    throw new Error("Apps Script merespons HTTP " + response.status + ".");
+  if (result.status !== "ok")
+    throw new Error(
+      appsScriptErrorMessage(
+        result.message,
+        "Status Telegram tidak dapat diperiksa.",
+      ),
+    );
   return result;
 };
 
 exports.handleTelegramStatus = async (req, res) => {
-  const phone = normalizeTelegramPhone(req.userSession && req.userSession.phone);
+  const phone = normalizeTelegramPhone(
+    req.userSession && req.userSession.phone,
+  );
   if (!/^\d{8,15}$/.test(phone)) {
     return res.status(400).json({
       success: false,
-      message: "Nomor HP akun tidak tersedia. Keluar lalu masuk kembali sebagai pengguna."
+      message:
+        "Nomor HP akun tidak tersedia. Keluar lalu masuk kembali sebagai pengguna.",
     });
   }
 
@@ -122,15 +168,18 @@ exports.handleTelegramStatus = async (req, res) => {
   }
 
   const cachedPair = telegramPairingLinks.get(phone);
-  if (cachedPair && cachedPair.expiresAt > Date.now() &&
-      (statusError || !status.approved || !status.ready || !status.url)) {
+  if (
+    cachedPair &&
+    cachedPair.expiresAt > Date.now() &&
+    (statusError || !status.approved || !status.ready || !status.url)
+  ) {
     return res.json({
       success: true,
       approved: true,
       ready: true,
       connected: false,
       url: cachedPair.url,
-      fallback: true
+      fallback: true,
     });
   }
 
@@ -140,22 +189,26 @@ exports.handleTelegramStatus = async (req, res) => {
     }
     return res.status(502).json({
       success: false,
-      message: statusError.message || "Status Telegram tidak dapat diperiksa."
+      message: statusError.message || "Status Telegram tidak dapat diperiksa.",
     });
   }
 
-  if (cachedPair && cachedPair.expiresAt <= Date.now()) telegramPairingLinks.delete(phone);
+  if (cachedPair && cachedPair.expiresAt <= Date.now())
+    telegramPairingLinks.delete(phone);
   try {
     return res.json({
       success: true,
       approved: status.approved === true,
       ready: status.ready === true,
       connected: status.connected === true,
-      url: status.url ? validateTelegramUrl(status.url) : null
+      url: status.url ? validateTelegramUrl(status.url) : null,
     });
   } catch (error) {
     console.error("Invalid Telegram URL:", error.message);
-    return res.status(502).json({ success: false, message: "Tautan Telegram yang diterima tidak valid." });
+    return res.status(502).json({
+      success: false,
+      message: "Tautan Telegram yang diterima tidak valid.",
+    });
   }
 };
 
@@ -166,7 +219,11 @@ function validateTelegramUrl(value) {
   } catch (error) {
     throw new Error("Tautan Telegram tidak valid.");
   }
-  if (url.protocol !== "https:" || url.hostname !== "t.me" || !url.pathname.startsWith("/")) {
+  if (
+    url.protocol !== "https:" ||
+    url.hostname !== "t.me" ||
+    !url.pathname.startsWith("/")
+  ) {
     throw new Error("Tautan Telegram tidak valid.");
   }
   return url.toString();
@@ -184,12 +241,17 @@ exports.handleSubmit = async (req, res) => {
   try {
     record = createChildRecord(req.body);
   } catch (error) {
-    return res.status(error.statusCode || 400).json({ success: false, message: error.message });
+    return res
+      .status(error.statusCode || 400)
+      .json({ success: false, message: error.message });
   }
 
   const sheetsEndpoint = process.env.SHEETS_ENDPOINT;
   if (!sheetsEndpoint) {
-    return res.status(503).json({ success: false, message: "SHEETS_ENDPOINT belum dikonfigurasi." });
+    return res.status(503).json({
+      success: false,
+      message: "SHEETS_ENDPOINT belum dikonfigurasi.",
+    });
   }
 
   try {
@@ -203,21 +265,32 @@ exports.handleSubmit = async (req, res) => {
     try {
       result = JSON.parse(responseText);
     } catch (parseError) {
-      throw new Error("Apps Script tidak mengembalikan JSON. Periksa SHEETS_ENDPOINT dan deploy Web App versi terbaru.");
+      throw new Error(
+        "Apps Script tidak mengembalikan JSON. Periksa SHEETS_ENDPOINT dan deploy Web App versi terbaru.",
+      );
     }
-    if (!response.ok) throw new Error("Apps Script merespons HTTP " + response.status + ".");
+    if (!response.ok)
+      throw new Error("Apps Script merespons HTTP " + response.status + ".");
     if (result.status !== "ok") {
       throw new Error(result.message || "Apps Script gagal menyimpan data.");
     }
 
-    const line = new Date().toISOString() + " - data (" + record.nama + ") berhasil dimasukkan\n";
+    const line =
+      new Date().toISOString() +
+      " - data (" +
+      record.nama +
+      ") berhasil dimasukkan\n";
     fs.appendFileSync(LOG_FILE, line, "utf8");
-    return res.json({ success: true, message: "Data berhasil disimpan", hp: record.hp });
+    return res.json({
+      success: true,
+      message: "Data berhasil disimpan",
+      hp: record.hp,
+    });
   } catch (error) {
     console.error("Submission error:", error.message);
-    return res.status(502).json({ success: false, message: error.message || "Gagal menyimpan data ke Google Sheets." });
+    return res.status(502).json({
+      success: false,
+      message: error.message || "Gagal menyimpan data ke Google Sheets.",
+    });
   }
 };
-
-
-

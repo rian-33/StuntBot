@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 const loginCard = $("loginCard");
 const dashboard = $("dashboard");
 const loginForm = $("loginForm");
@@ -10,7 +10,9 @@ async function request(url, options = {}) {
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok || !result.success) {
-    throw new Error(result.message || `Server merespons dengan status ${response.status}.`);
+    throw new Error(
+      result.message || `Server merespons dengan status ${response.status}.`,
+    );
   }
   return result;
 }
@@ -22,7 +24,7 @@ async function showDashboard() {
   await loadSchedules();
 }
 
-loginForm.addEventListener("submit", async event => {
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const notice = $("loginNotice");
   const button = $("loginButton");
@@ -33,7 +35,10 @@ loginForm.addEventListener("submit", async event => {
   try {
     await request("/api/admin/login", {
       method: "POST",
-      body: JSON.stringify({ username: form.get("username"), password: form.get("password") }),
+      body: JSON.stringify({
+        username: form.get("username"),
+        password: form.get("password"),
+      }),
     });
     notice.textContent = "Login berhasil. Membuka dashboard…";
     notice.className = "notice success";
@@ -59,7 +64,7 @@ $("logout").addEventListener("click", async () => {
   }
 });
 
-$("scheduleForm").addEventListener("submit", async event => {
+$("scheduleForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const button = $("saveSchedule");
@@ -91,10 +96,11 @@ async function loadSchedules() {
     const result = await request("/api/admin/schedules");
     root.replaceChildren();
     if (!result.data.length) {
-      root.textContent = "Belum ada jadwal. Tambahkan jadwal melalui formulir di atas.";
+      root.textContent =
+        "Belum ada jadwal. Tambahkan jadwal melalui formulir di atas.";
       return;
     }
-    result.data.forEach(item => {
+    result.data.forEach((item) => {
       const row = document.createElement("article");
       row.className = "schedule-row";
       const details = document.createElement("div");
@@ -119,8 +125,12 @@ async function loadSchedules() {
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "delete-button";
-      remove.innerHTML = '<svg aria-hidden="true"><use href="#a-trash"/></svg><span>Hapus</span>';
-      remove.setAttribute("aria-label", `Hapus jadwal ${item.puskesmas} tanggal ${item.tanggal}`);
+      remove.innerHTML =
+        '<svg aria-hidden="true"><use href="#a-trash"/></svg><span>Hapus</span>';
+      remove.setAttribute(
+        "aria-label",
+        `Hapus jadwal ${item.puskesmas} tanggal ${item.tanggal}`,
+      );
       remove.addEventListener("click", async () => {
         if (!window.confirm("Hapus jadwal ini?")) return;
         try {
@@ -140,7 +150,9 @@ async function loadSchedules() {
   }
 }
 
-request("/api/admin/session").then(showDashboard).catch(() => {
-  loginCard.hidden = false;
-  dashboard.hidden = true;
-});
+request("/api/admin/session")
+  .then(showDashboard)
+  .catch(() => {
+    loginCard.hidden = false;
+    dashboard.hidden = true;
+  });

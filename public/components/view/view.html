@@ -1,39 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <title>Lihat Data Terbaru – StuntBot</title>
-  <link rel="stylesheet" href="view.css">
-</head>
-<body>
-  <button class="logout" onclick="logout()">Keluar</button>
-  <h2 class="view-title">10 Data Terbaru</h2>
-  <div id="msg">Memuat data…</div>
-  <table id="tbl">
-    <thead>
-      <tr><th>No.</th><th>Nama</th><th>HP</th><th>Stunted</th></tr>
-    </thead>
-    <tbody></tbody>
-  </table>
-  <script>
-    if (localStorage.getItem('stuntbot_logged') !== 'true') { window.location.href='login.html'; }
-    function logout(){ localStorage.removeItem('stuntbot_logged'); window.location.href='login.html'; }
-    // GANTI URL_DIBAWAH DENGAN URL WEB‑APP ANDA
-    const WEBAPP_URL = 'https://script.google.com/macros/s/YOUR_WEBAPP_ID/exec?view=1';
-    fetch(WEBAPP_URL)
-      .then(r=>r.json())
-      .then(res=>{
-        if (res.status!=='ok') throw new Error('Bad response');
-        const tbody=document.querySelector('#tbl tbody');
-        res.data.forEach((r,i)=>{
-          const tr=document.createElement('tr');
-          tr.innerHTML=`<td>${i+1}</td><td>${r.nama}</td><td>${r.hp}</td><td>${r.isStunted?'✅ Ya':'❌ Tidak'}</td>`;
-          tbody.appendChild(tr);
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lihat Data Terbaru – StuntBot</title>
+    <link rel="stylesheet" href="view.css" />
+  </head>
+  <body>
+    <button class="logout" onclick="logout()">Keluar</button>
+    <h2 class="view-title">10 Data Terbaru</h2>
+    <div id="msg">Memuat data…</div>
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Nama</th>
+          <th>HP</th>
+          <th>Stunted</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <script>
+      if (localStorage.getItem("stuntbot_logged") !== "true") {
+        window.location.href = "login.html";
+      }
+      function logout() {
+        localStorage.removeItem("stuntbot_logged");
+        window.location.href = "login.html";
+      }
+      // GANTI URL_DIBAWAH DENGAN URL WEB‑APP ANDA
+      const WEBAPP_URL =
+        "https://script.google.com/macros/s/YOUR_WEBAPP_ID/exec?view=1";
+      fetch(WEBAPP_URL)
+        .then((r) => r.json())
+        .then((res) => {
+          if (res.status !== "ok") throw new Error("Bad response");
+          const tbody = document.querySelector("#tbl tbody");
+          res.data.forEach((r, i) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td>${i + 1}</td><td>${r.nama}</td><td>${r.hp}</td><td>${r.isStunted ? "✅ Ya" : "❌ Tidak"}</td>`;
+            tbody.appendChild(tr);
+          });
+          document.getElementById("msg").style.display = "none";
+          document.getElementById("tbl").style.display = "table";
+        })
+        .catch((err) => {
+          document.getElementById("msg").textContent = "❌ Gagal memuat data";
         });
-        document.getElementById('msg').style.display='none';
-        document.getElementById('tbl').style.display='table';
-      })
-      .catch(err=>{ document.getElementById('msg').textContent='❌ Gagal memuat data'; });
-  </script>
-</body>
+    </script>
+  </body>
 </html>

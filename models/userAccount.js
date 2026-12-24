@@ -27,35 +27,56 @@ function publicAccount(user) {
 
 function register(input = {}) {
   const name = String(input.name || "").trim();
-  const email = String(input.email || "").trim().toLowerCase();
+  const email = String(input.email || "")
+    .trim()
+    .toLowerCase();
   const password = String(input.password || "");
   const phone = normalizePhone(input.phone);
 
   if (!name) throw new Error("Nama wajib diisi.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Alamat Gmail/email tidak valid.");
-  if (password.length < 8) throw new Error("Kata sandi harus minimal 8 karakter.");
-  if (!/^\d{8,15}$/.test(phone)) throw new Error("Nomor HP harus terdiri dari 8–15 digit.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    throw new Error("Alamat Gmail/email tidak valid.");
+  if (password.length < 8)
+    throw new Error("Kata sandi harus minimal 8 karakter.");
+  if (!/^\d{8,15}$/.test(phone))
+    throw new Error("Nomor HP harus terdiri dari 8–15 digit.");
 
   const users = readUsers();
-  if (users.some(user => user.email === email)) throw new Error("Email tersebut sudah terdaftar. Silakan masuk.");
+  if (users.some((user) => user.email === email))
+    throw new Error("Email tersebut sudah terdaftar. Silakan masuk.");
 
   const salt = crypto.randomBytes(16).toString("hex");
-  const passwordHash = crypto.scryptSync(password, salt, HASH_BYTES).toString("hex");
-  const user = { id: crypto.randomUUID(), name, email, phone, salt, passwordHash };
+  const passwordHash = crypto
+    .scryptSync(password, salt, HASH_BYTES)
+    .toString("hex");
+  const user = {
+    id: crypto.randomUUID(),
+    name,
+    email,
+    phone,
+    salt,
+    passwordHash,
+  };
   users.push(user);
   fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2), "utf8");
   return publicAccount(user);
 }
 
 function authenticate(emailValue, passwordValue) {
-  const email = String(emailValue || "").trim().toLowerCase();
+  const email = String(emailValue || "")
+    .trim()
+    .toLowerCase();
   const password = String(passwordValue || "");
-  const user = readUsers().find(item => item.email === email);
+  const user = readUsers().find((item) => item.email === email);
   if (!user || !user.salt || !user.passwordHash) return null;
 
   const actualHash = crypto.scryptSync(password, user.salt, HASH_BYTES);
   const expectedHash = Buffer.from(user.passwordHash, "hex");
-  if (actualHash.length !== expectedHash.length || !crypto.timingSafeEqual(actualHash, expectedHash)) return null;
+  if (
+    actualHash.length !== expectedHash.length ||
+    !crypto.timingSafeEqual(actualHash, expectedHash)
+  )
+    return null;
   return publicAccount(user);
 }
 

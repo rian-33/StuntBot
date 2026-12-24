@@ -1,17 +1,27 @@
 ﻿/** Per-phone Telegram account binding, stored in Script Properties. */
 var Session = (function () {
-  var properties_ = function () { return PropertiesService.getScriptProperties(); };
-  var key_ = function (phone) { return "TELEGRAM_CHAT_FOR_PHONE_" + Sheets.normalizePhone_(phone); };
-  var pairKey_ = function (phone) { return "TELEGRAM_PHONE_PAIR_" + Sheets.normalizePhone_(phone); };
-  var approvedKey_ = function (phone) { return "TELEGRAM_APPROVED_PHONE_" + Sheets.normalizePhone_(phone); };
+  var properties_ = function () {
+    return PropertiesService.getScriptProperties();
+  };
+  var key_ = function (phone) {
+    return "TELEGRAM_CHAT_FOR_PHONE_" + Sheets.normalizePhone_(phone);
+  };
+  var pairKey_ = function (phone) {
+    return "TELEGRAM_PHONE_PAIR_" + Sheets.normalizePhone_(phone);
+  };
+  var approvedKey_ = function (phone) {
+    return "TELEGRAM_APPROVED_PHONE_" + Sheets.normalizePhone_(phone);
+  };
 
   function bindPhone(phone, chatId) {
     var normalized = Sheets.normalizePhone_(phone);
-    if (!/^\d{8,15}$/.test(normalized)) throw new Error("Nomor HP dari Telegram tidak valid.");
-    if (!isPhoneApproved(normalized)) throw new Error("Nomor HP belum diverifikasi admin.");
+    if (!/^\d{8,15}$/.test(normalized))
+      throw new Error("Nomor HP dari Telegram tidak valid.");
+    if (!isPhoneApproved(normalized))
+      throw new Error("Nomor HP belum diverifikasi admin.");
     properties_().setProperties({
       [key_(normalized)]: String(chatId),
-      [approvedKey_(normalized)]: "1"
+      [approvedKey_(normalized)]: "1",
     });
     return normalized;
   }
@@ -22,7 +32,8 @@ var Session = (function () {
   function createPairToken(phone) {
     var props = properties_();
     var normalized = Sheets.normalizePhone_(phone);
-    if (!/^\d{8,15}$/.test(normalized)) throw new Error("Nomor HP tidak valid.");
+    if (!/^\d{8,15}$/.test(normalized))
+      throw new Error("Nomor HP tidak valid.");
     props.setProperty(approvedKey_(normalized), "1");
     var previousToken = props.getProperty(pairKey_(normalized));
     if (previousToken) props.deleteProperty("TELEGRAM_PAIR_" + previousToken);
@@ -30,16 +41,20 @@ var Session = (function () {
     Object.keys(all).forEach(function (key) {
       if (key.indexOf("TELEGRAM_PAIR_") !== 0) return;
       try {
-        if (Date.now() > JSON.parse(all[key]).expiresAt) props.deleteProperty(key);
+        if (Date.now() > JSON.parse(all[key]).expiresAt)
+          props.deleteProperty(key);
       } catch (ignored) {
         props.deleteProperty(key);
       }
     });
     var token = Utilities.getUuid().replace(/-/g, "");
-    props.setProperty("TELEGRAM_PAIR_" + token, JSON.stringify({
-      phone: normalized,
-      expiresAt: Date.now() + 10 * 60 * 1000
-    }));
+    props.setProperty(
+      "TELEGRAM_PAIR_" + token,
+      JSON.stringify({
+        phone: normalized,
+        expiresAt: Date.now() + 10 * 60 * 1000,
+      }),
+    );
     props.setProperty(pairKey_(normalized), token);
     return token;
   }
@@ -56,14 +71,18 @@ var Session = (function () {
   }
   function isPhoneApproved(phone) {
     var normalized = Sheets.normalizePhone_(phone);
-    return Boolean(normalized && properties_().getProperty(approvedKey_(normalized)));
+    return Boolean(
+      normalized && properties_().getProperty(approvedKey_(normalized)),
+    );
   }
   function getPairPhone(token) {
     var key = "TELEGRAM_PAIR_" + String(token || "");
     var raw = properties_().getProperty(key);
     if (!raw) return null;
     var pair;
-    try { pair = JSON.parse(raw); } catch (error) {
+    try {
+      pair = JSON.parse(raw);
+    } catch (error) {
       properties_().deleteProperty(key);
       return null;
     }
@@ -92,6 +111,17 @@ var Session = (function () {
   function isPhoneBoundToChat(phone, chatId) {
     return String(getChatIdForPhone(phone) || "") === String(chatId);
   }
-  return { bindPhone: bindPhone, getChatIdForPhone: getChatIdForPhone, isPhoneBoundToChat: isPhoneBoundToChat, createPairToken: createPairToken, getPairPhone: getPairPhone, getPairTokenForPhone: getPairTokenForPhone, isPhoneApproved: isPhoneApproved, consumePairToken: consumePairToken, setPendingPair: setPendingPair, getPendingPair: getPendingPair, clearPendingPair: clearPendingPair };
+  return {
+    bindPhone: bindPhone,
+    getChatIdForPhone: getChatIdForPhone,
+    isPhoneBoundToChat: isPhoneBoundToChat,
+    createPairToken: createPairToken,
+    getPairPhone: getPairPhone,
+    getPairTokenForPhone: getPairTokenForPhone,
+    isPhoneApproved: isPhoneApproved,
+    consumePairToken: consumePairToken,
+    setPendingPair: setPendingPair,
+    getPendingPair: getPendingPair,
+    clearPendingPair: clearPendingPair,
+  };
 })();
-
